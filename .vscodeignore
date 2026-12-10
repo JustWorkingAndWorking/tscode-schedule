@@ -1,0 +1,13 @@
+.gitignore
+.idea/**
+.kilo/**
+.vscode/**
+.vscode-test/**
+README.md
+node_modules/**
+out/**
+src/**
+test/**
+work/**
+tsconfig.json
+package-lock.json

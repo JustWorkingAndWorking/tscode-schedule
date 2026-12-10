@@ -1,0 +1,42 @@
+{
+  "name": "tscode-schedule",
+  "displayName": "TSCode Schedule",
+  "description": "在云端沙箱内执行定时任务",
+  "version": "1.1.0",
+  "publisher": "test-tech",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "openTasksUI",
+        "title": "Open Tasks UI",
+        "category": "TSCode Schedule"
+      }
+    ]
+  },
+  "main": "./dist/extension.js",
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "compile": "vsce package --skip-license --allow-missing-repository --readme-path=\"\"",
+    "build": "tsc -p ./ && esbuild src/extension.ts --bundle --platform=node --target=node20 --format=cjs --external:vscode --outfile=dist/extension.js && esbuild src/launcher/entrypoint.ts --bundle --platform=node --target=node20 --format=cjs --banner:js=\"#!/usr/bin/env node\" --define:__SCHEDULER_VERSION__=\"'%npm_package_version%'\" --outfile=out/scheduler.bin && copy /Y out\\scheduler.bin dist\\scheduler.bin"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "@types/proper-lockfile": "^4.1.4",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "proper-lockfile": "^4.1.2",
+    "typescript": "^5.5.4",
+    "ulid": "^3.0.2",
+    "yaml": "^2.9.1"
+  }
+}
