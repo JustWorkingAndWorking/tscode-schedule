@@ -595,11 +595,11 @@ function pageHtml(nonce: string): string {
 
           <section class="form-section" aria-labelledby="scheduleHeading">
             <div class="section-heading">
-              <h3 id="scheduleHeading">触发器</h3>
+              <h3 id="scheduleHeading">定时计划</h3>
               <button type="button" id="addRule">添加计划</button>
             </div>
-            <p class="field-hint">可用添加多个触发器，任意一个满足条件便会触发，全部时间采用北京时区。</p>
-            <p class="rule-empty" id="rulesEmpty">尚未添加触发器。</p>
+            <p class="field-hint">可用添加多个定时计划，任意一个满足条件便会触发，全部时间采用北京时区。</p>
+            <p class="rule-empty" id="rulesEmpty">尚未添加定时计划。</p>
             <div class="rule-list" id="rulesEditor"></div>
             <span class="field-error" data-error="rules" id="rulesError" hidden></span>
           </section>
@@ -915,7 +915,7 @@ function pageHtml(nonce: string): string {
         once.hidden = type.value !== 'once';
         interval.hidden = type.value !== 'interval';
         cron.hidden = type.value !== 'cron';
-        index.textContent = '触发器 ' + (Array.from(editor.children).indexOf(card) + 1);
+        index.textContent = '定时计划 ' + (Array.from(editor.children).indexOf(card) + 1);
       };
       type.addEventListener('change', () => { updateType(); rulesTouched = true; validateRuleInputs(true); });
       remove.addEventListener('click', () => { card.remove(); updateRulesEmpty(); renumberRules(); rulesTouched = true; validateRuleInputs(true); });
@@ -925,7 +925,7 @@ function pageHtml(nonce: string): string {
     }
 
     function renumberRules() {
-      Array.from(editor.children).forEach((card, index) => { card.querySelector('.rule-index').textContent = '触发器 ' + (index + 1); });
+      Array.from(editor.children).forEach((card, index) => { card.querySelector('.rule-index').textContent = '定时计划 ' + (index + 1); });
     }
     function updateRulesEmpty() { rulesEmpty.hidden = editor.children.length > 0; }
     function rulesValue() {
@@ -1072,7 +1072,7 @@ function pageHtml(nonce: string): string {
           form.elements.title.value = job.execution.title || '';
         }
         job.triggers.forEach(addRule);
-      }
+      } else addRule();
       document.querySelector('#dialogTitle').textContent = job ? '编辑任务' : '新建任务';
       document.querySelector('#submit').textContent = job ? '保存' : '创建';
       toggleFields();
