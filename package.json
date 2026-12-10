@@ -2,7 +2,7 @@
   "name": "tscode-schedule",
   "displayName": "TSCode Schedule",
   "description": "在云端沙箱内执行定时任务",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "publisher": "test-tech",
   "engines": {
     "vscode": "^1.90.0"

@@ -240,18 +240,18 @@ function pageHtml(nonce: string): string {
     body {
       margin: 0;
       color: var(--vscode-foreground);
-      background: var(--vscode-sideBar-background, var(--vscode-editor-background));
+      background: var(--vscode-editor-background);
       font-family: var(--vscode-font-family);
       font-size: var(--vscode-font-size);
     }
     button, input, textarea, select { font: inherit; }
-    button, select, input, textarea { border-radius: 2px; }
+    button, select, input, textarea { border-radius: 7px; }
     button {
       min-height: 28px;
       padding: 4px 10px;
       color: var(--vscode-button-secondaryForeground, var(--vscode-foreground));
       background: var(--vscode-button-secondaryBackground, var(--vscode-input-background));
-      border: 1px solid transparent;
+      border: 1px solid var(--vscode-button-secondaryBorder, transparent);
       cursor: pointer;
     }
     button:hover { background: var(--vscode-button-secondaryHoverBackground, var(--vscode-list-hoverBackground)); }
@@ -262,9 +262,10 @@ function pageHtml(nonce: string): string {
     button.primary {
       color: var(--vscode-button-foreground);
       background: var(--vscode-button-background);
+      border-color: var(--vscode-button-border, transparent);
     }
     button.primary:hover { background: var(--vscode-button-hoverBackground); }
-    button:disabled, button.primary:disabled:hover { color: var(--vscode-disabledForeground); background: var(--vscode-button-secondaryBackground, var(--vscode-input-background)); filter: grayscale(1); cursor: not-allowed; opacity: .65; }
+    button:disabled, button.primary:disabled:hover { color: var(--vscode-disabledForeground); background: var(--vscode-button-secondaryBackground, var(--vscode-input-background)); border-color: var(--vscode-button-secondaryBorder, transparent); cursor: not-allowed; }
     .page { width: min(100%, 980px); margin: 0 auto; padding: 24px 28px 40px; }
     .page-header, .toolbar, .task-heading, .section-heading, .dialog-header, .dialog-footer, .button-row {
       display: flex;
@@ -283,8 +284,8 @@ function pageHtml(nonce: string): string {
     #feedback { margin: 12px 0 0; padding: 8px 10px; border-left: 2px solid var(--vscode-focusBorder); background: var(--vscode-editor-background); }
     #feedback[hidden] { display: none; }
     #main { padding-top: 16px; }
-    .task-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
-    .task-card { padding: 12px 14px; border: 1px solid var(--vscode-panel-border); background: var(--vscode-editor-background); }
+    .task-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .task-card { padding: 12px 14px; border: 1px solid var(--vscode-panel-border); background: var(--vscode-editorWidget-background, var(--vscode-editor-background)); }
     .task-heading { align-items: flex-start; }
     .task-action { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
     .task-action select { max-width: 145px; }
@@ -299,7 +300,7 @@ function pageHtml(nonce: string): string {
       font-weight: 600;
       text-align: left;
     }
-    .task-title:hover { color: var(--vscode-textLink-foreground); background: transparent; text-decoration: underline; }
+    .task-title:hover { color: var(--vscode-foreground); background: transparent; text-decoration: none; }
     .badge { display: inline-flex; align-items: center; min-height: 20px; padding: 1px 7px; color: var(--vscode-badge-foreground); background: var(--vscode-badge-background); font-size: 11px; white-space: nowrap; }
     .badge.manual { color: var(--vscode-descriptionForeground); background: var(--vscode-editorWidget-background, var(--vscode-input-background)); }
     .task-plan { margin-top: 7px; color: var(--vscode-descriptionForeground); line-height: 1.45; overflow-wrap: anywhere; }
@@ -314,7 +315,13 @@ function pageHtml(nonce: string): string {
       background: var(--vscode-input-background);
       border: 1px solid var(--vscode-input-border, var(--vscode-widget-border));
     }
-    select { max-width: 100%; }
+    select {
+      max-width: 100%;
+      color: var(--vscode-dropdown-foreground, var(--vscode-input-foreground));
+      background: var(--vscode-dropdown-background, var(--vscode-input-background));
+      border-color: var(--vscode-dropdown-border, var(--vscode-input-border, var(--vscode-widget-border)));
+    }
+    input::placeholder, textarea::placeholder { color: var(--vscode-input-placeholderForeground, var(--vscode-descriptionForeground)); }
     details { margin-top: 10px; border-top: 1px solid var(--vscode-panel-border); }
     summary { width: fit-content; margin-top: 9px; color: var(--vscode-textLink-foreground); cursor: pointer; }
     .optional-field { margin: 4px 0 6px; border: 0; }
@@ -323,7 +330,7 @@ function pageHtml(nonce: string): string {
     .optional-field > .form-field { margin-top: 8px; }
     .history-list { display: grid; gap: 0; margin-top: 8px; }
     .history-row { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 7px 0; border-top: 1px solid var(--vscode-panel-border); }
-    .history-source { color: var(--vscode-descriptionForeground); font-size: 11px; }
+    .history-source { color: var(--vscode-descriptionForeground); font-size: 12px; }
     .history-row span:nth-child(2) { color: var(--vscode-descriptionForeground); }
     .empty-state, .error-state, .loading-state { padding: 18px 16px; border: 1px solid var(--vscode-panel-border); background: var(--vscode-editor-background); }
     .empty-state h2, .error-state h2 { margin-bottom: 5px; }
@@ -338,22 +345,24 @@ function pageHtml(nonce: string): string {
       color: var(--vscode-foreground);
       background: var(--vscode-editorWidget-background, var(--vscode-editor-background));
       border: 1px solid var(--vscode-widget-border, var(--vscode-panel-border));
-      box-shadow: 0 8px 24px var(--vscode-widget-shadow, rgba(0, 0, 0, .25));
+      box-shadow: 0 4px 16px var(--vscode-widget-shadow, rgba(0, 0, 0, .2));
     }
-    dialog::backdrop { background: var(--vscode-editorGroup-dropBackground, rgba(0, 0, 0, .45)); }
+    dialog::backdrop { background: rgba(0, 0, 0, .28); }
+    body.vscode-light dialog::backdrop { background: rgba(0, 0, 0, .18); }
+    body.vscode-dark dialog::backdrop { background: rgba(0, 0, 0, .4); }
+    body.vscode-high-contrast dialog::backdrop { background: rgba(0, 0, 0, .45); }
     .dialog-shell { display: flex; flex-direction: column; max-height: calc(100vh - 34px); }
     .dialog-header { flex: none; padding: 16px 20px 13px; border-bottom: 1px solid var(--vscode-panel-border); }
-    .dialog-eyebrow { margin-bottom: 3px; color: var(--vscode-descriptionForeground); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
     .dialog-close { min-width: 56px; }
     .dialog-body { min-height: 0; overflow: auto; padding: 16px 20px 8px; }
     .form-section { margin: 0 0 16px; padding: 0 0 16px; border: 0; border-bottom: 1px solid var(--vscode-panel-border); }
-    .form-section:last-of-type { margin-bottom: 0; border-bottom: 0; }
+    .form-section:last-of-type { margin-bottom: 0; }
     .section-heading { margin-bottom: 10px; }
     .form-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
     .form-field { display: grid; min-width: 0; gap: 5px; }
     .form-field > span:first-child { font-weight: 500; }
-    .field-hint { font-size: 11px; line-height: 1.4; }
-    .field-warning { color: var(--vscode-editorWarning-foreground, var(--vscode-inputValidation-warningForeground, #cca700)); }
+    .field-hint { font-size: 12px; line-height: 1.4; }
+    .field-warning { color: var(--vscode-editorWarning-foreground, var(--vscode-inputValidation-warningForeground, var(--vscode-descriptionForeground))); }
     .form-field input, .form-field select, .form-field textarea { width: 100%; }
     textarea { min-height: 150px; resize: vertical; }
     textarea.description { min-height: 72px; }
@@ -372,12 +381,12 @@ function pageHtml(nonce: string): string {
     .field-error[hidden] { display: none; }
     .form-error { margin-bottom: 12px; padding: 8px 10px; color: var(--vscode-errorForeground); border-left: 2px solid var(--vscode-errorForeground); background: var(--vscode-inputValidation-errorBackground); }
     .form-error[hidden] { display: none; }
-    .rule-empty { margin: 10px 0; padding: 11px 12px; color: var(--vscode-descriptionForeground); border: 1px dashed var(--vscode-panel-border); }
+    .rule-empty { margin: 10px 0; padding: 11px 12px; color: var(--vscode-descriptionForeground); border: 1px dashed var(--vscode-panel-border); border-radius: 9px; }
     .rule-list { display: grid; gap: 8px; margin-top: 10px; }
     .rule-card { padding: 10px 12px; border: 1px solid var(--vscode-panel-border); background: var(--vscode-editor-background); }
     .rule-card.invalid { border-color: var(--vscode-inputValidation-errorBorder, var(--vscode-errorForeground)); }
     .rule-heading { display: grid; grid-template-columns: auto minmax(150px, 230px) minmax(0, 1fr) auto; align-items: center; gap: 10px; }
-    .rule-index { color: var(--vscode-descriptionForeground); font-size: 11px; white-space: nowrap; }
+    .rule-index { color: var(--vscode-descriptionForeground); font-size: 12px; white-space: nowrap; }
     .rule-type { width: 100%; min-width: 0; }
     .remove-rule { justify-self: end; }
     .rule-fields { margin-top: 10px; }
@@ -389,8 +398,8 @@ function pageHtml(nonce: string): string {
     .interval-controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 6px; }
     .switch-row { display: flex; align-items: center; gap: 9px; cursor: pointer; }
     .switch-row input { width: 16px; min-height: 16px; height: 16px; margin: 0; accent-color: var(--vscode-checkbox-selectBackground, var(--vscode-focusBorder)); }
-    .dialog-footer { flex: none; padding: 11px 20px; border-top: 1px solid var(--vscode-panel-border); background: var(--vscode-editorWidget-background, var(--vscode-editor-background)); }
-    .footer-note { font-size: 11px; }
+    .dialog-footer { flex: none; padding: 11px 20px; border-top: 1px solid var(--vscode-panel-border); border-radius: 0 0 15px 15px; background: var(--vscode-editorWidget-background, var(--vscode-editor-background)); }
+    .footer-note { font-size: 12px; }
     .button-row { justify-content: flex-end; }
     button, select, input, textarea { border-radius: 7px; }
     button { min-height: 32px; padding: 5px 12px; }
@@ -402,7 +411,7 @@ function pageHtml(nonce: string): string {
       border: 1px solid var(--vscode-panel-border);
       border-radius: 16px;
       background: var(--vscode-editorWidget-background, var(--vscode-editor-background));
-      box-shadow: 0 3px 14px var(--vscode-widget-shadow, rgba(0, 0, 0, .12));
+      box-shadow: none;
     }
     .page-brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .calendar-icon { flex: none; width: 24px; height: 24px; color: var(--vscode-foreground); }
@@ -410,15 +419,13 @@ function pageHtml(nonce: string): string {
     .page-header h1 { font-size: 20px; }
     .page-header .subtitle { margin-top: 3px; }
     .toolbar { align-items: center; }
-    .count-pill { padding: 5px 10px; color: var(--vscode-descriptionForeground); border: 1px solid var(--vscode-panel-border); border-radius: 999px; font-size: 11px; white-space: nowrap; }
-    .task-list { gap: 12px; }
+    .count-pill { padding: 2px 7px; color: var(--vscode-badge-foreground); background: var(--vscode-badge-background); border: 0; border-radius: 999px; font-size: 11px; white-space: nowrap; }
     .task-card {
       padding: 15px 16px 12px;
       border-radius: 13px;
-      box-shadow: 0 2px 9px var(--vscode-widget-shadow, rgba(0, 0, 0, .08));
-      transition: border-color .14s ease, box-shadow .14s ease, transform .14s ease;
+      transition: background-color .12s ease;
     }
-    .task-card:hover { border-color: var(--vscode-focusBorder); box-shadow: 0 5px 16px var(--vscode-widget-shadow, rgba(0, 0, 0, .14)); transform: translateY(-1px); }
+    .task-card:hover { border-color: var(--vscode-focusBorder); background: var(--vscode-list-hoverBackground); }
     .title-line { gap: 9px; }
     .task-title { font-size: 16px; }
     .badge { min-height: 23px; padding: 2px 10px; border: 1px solid transparent; border-radius: 999px; font-size: 11px; font-weight: 500; }
@@ -426,16 +433,15 @@ function pageHtml(nonce: string): string {
     .badge.disabled { color: var(--vscode-descriptionForeground); border-color: var(--vscode-panel-border); background: var(--vscode-editor-background); }
     .badge.manual { color: var(--vscode-textLink-foreground); border-color: var(--vscode-panel-border); border-radius: 999px; }
     .task-plan { margin-top: 8px; }
-    .task-details { gap: 10px; margin-top: 14px; }
+    .task-details { gap: 18px; margin-top: 12px; }
     .detail { flex: 1 1 180px; gap: 4px; min-width: 0; padding: 9px 11px; border: 1px solid var(--vscode-panel-border); border-radius: 9px; background: var(--vscode-editor-background); }
-    .detail-label { font-size: 10px; letter-spacing: .04em; text-transform: uppercase; }
+    .detail-label { font-size: 12px; letter-spacing: normal; text-transform: none; }
     .detail-value { line-height: 1.4; }
     .task-action { gap: 7px; }
-    .run-button { border-radius: 8px; }
     .more-menu { position: relative; margin: 0; border: 0; }
-    .more-menu > summary { display: grid; place-items: center; width: 34px; height: 32px; margin: 0; padding: 0; color: var(--vscode-foreground); border: 1px solid var(--vscode-panel-border); border-radius: 8px; background: var(--vscode-editor-background); font-size: 18px; letter-spacing: 1px; list-style: none; }
+    .more-menu > summary { display: grid; place-items: center; width: 34px; height: 32px; margin: 0; padding: 0; color: var(--vscode-icon-foreground, var(--vscode-foreground)); border: 1px solid var(--vscode-panel-border); border-radius: 8px; background: var(--vscode-editor-background); font-size: 18px; list-style: none; }
     .more-menu > summary::-webkit-details-marker { display: none; }
-    .more-menu[open] > summary, .more-menu > summary:hover { background: var(--vscode-list-hoverBackground); }
+    .more-menu[open] > summary, .more-menu > summary:hover { background: var(--vscode-toolbar-hoverBackground, var(--vscode-list-hoverBackground)); }
     .more-list { position: absolute; z-index: 5; top: calc(100% + 6px); right: 0; min-width: 160px; padding: 5px; border: 1px solid var(--vscode-menu-border, var(--vscode-panel-border)); border-radius: 10px; background: var(--vscode-menu-background, var(--vscode-editorWidget-background)); box-shadow: 0 6px 18px var(--vscode-widget-shadow, rgba(0, 0, 0, .2)); }
     .more-list button { display: block; width: 100%; min-height: 30px; padding: 5px 9px; color: var(--vscode-menu-foreground, var(--vscode-foreground)); border-radius: 6px; background: transparent; text-align: left; }
     .more-list button:hover { color: var(--vscode-menu-selectionForeground, var(--vscode-foreground)); background: var(--vscode-menu-selectionBackground, var(--vscode-list-hoverBackground)); }
@@ -446,11 +452,11 @@ function pageHtml(nonce: string): string {
     .history-content > button { margin-top: 8px; }
     .history-pagination { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
     .history-pagination[hidden] { display: none; }
-    .history-page-label { color: var(--vscode-descriptionForeground); font-size: 11px; text-align: center; }
+    .history-page-label { color: var(--vscode-descriptionForeground); font-size: 12px; text-align: center; }
     .history-row { border-color: var(--vscode-panel-border); }
-    .empty-state, .error-state, .loading-state { padding: 22px; border-radius: 14px; box-shadow: 0 2px 10px var(--vscode-widget-shadow, rgba(0, 0, 0, .08)); }
+    .empty-state, .error-state, .loading-state { padding: 22px; border: 1px solid var(--vscode-panel-border); border-radius: 14px; background: var(--vscode-editor-background); box-shadow: none; }
     .empty-state { border-style: dashed; }
-    .error-state { border-left-width: 4px; }
+    .error-state { padding-left: 12px; border-left-width: 4px; }
     .error-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     dialog { overflow: hidden; border-radius: 16px; }
     .dialog-header { border-radius: 15px 15px 0 0; }
@@ -460,14 +466,33 @@ function pageHtml(nonce: string): string {
     .section-heading { margin-bottom: 9px; }
     .rule-empty { border-radius: 9px; }
     .rule-card { border-radius: 10px; }
-    .dialog-footer { border-radius: 0 0 15px 15px; }
+    body.vscode-high-contrast button,
+    body.vscode-high-contrast select,
+    body.vscode-high-contrast input,
+    body.vscode-high-contrast textarea,
+    body.vscode-high-contrast .task-card,
+    body.vscode-high-contrast .page-header,
+    body.vscode-high-contrast .form-section,
+    body.vscode-high-contrast .dialog-header,
+    body.vscode-high-contrast .dialog-footer,
+    body.vscode-high-contrast .history,
+    body.vscode-high-contrast .history-row,
+    body.vscode-high-contrast .rule-empty,
+    body.vscode-high-contrast .rule-card,
+    body.vscode-high-contrast .command-menu,
+    body.vscode-high-contrast .more-list,
+    body.vscode-high-contrast dialog { border-color: var(--vscode-contrastBorder, var(--vscode-panel-border)); }
+    body.vscode-high-contrast .task-card:hover { border-bottom-color: var(--vscode-contrastActiveBorder, var(--vscode-contrastBorder, var(--vscode-panel-border))); }
+    body.vscode-high-contrast input[aria-invalid="true"],
+    body.vscode-high-contrast select[aria-invalid="true"],
+    body.vscode-high-contrast textarea[aria-invalid="true"],
+    body.vscode-high-contrast .rule-card.invalid { border-color: var(--vscode-inputValidation-errorBorder, var(--vscode-errorForeground)); }
     @media (prefers-reduced-motion: reduce) {
       .task-card { transition: none; }
-      .task-card:hover { transform: none; }
     }
     @media (max-width: 640px) {
       .page { padding: 16px 14px 28px; }
-      .page-header { align-items: flex-start; flex-direction: column; border-radius: 13px; }
+      .page-header { align-items: flex-start; flex-direction: column; }
       .toolbar { width: 100%; justify-content: flex-start; }
       .task-heading { flex-direction: column; }
       .rule-heading { grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto; gap: 7px; }
@@ -510,7 +535,6 @@ function pageHtml(nonce: string): string {
       <div class="dialog-shell">
         <header class="dialog-header">
           <div>
-            <p class="dialog-eyebrow">定时任务</p>
             <h2 id="dialogTitle">新建任务</h2>
           </div>
           <button type="button" id="close" class="dialog-close" aria-label="关闭表单">关闭</button>
@@ -843,7 +867,7 @@ function pageHtml(nonce: string): string {
       return '<article class="task-card" aria-label="任务：' + esc(job.name) + '">' +
         '<div class="task-heading"><div><div class="title-line"><button type="button" class="task-title" data-action="edit" data-id="' + esc(job.id) + '">' + esc(job.name) + '</button><span class="' + statusClass + '">' + status + '</span></div>' +
         '<p class="task-plan">' + esc(job.plan) + '</p></div><div class="task-action"><button type="button" class="run-button" data-action="run" data-id="' + esc(job.id) + '">立即运行</button>' +
-        '<details class="more-menu"><summary aria-label="' + esc(job.name) + ' 的更多操作"><span aria-hidden="true">···</span></summary><div class="more-list"><button type="button" data-action="edit" data-id="' + esc(job.id) + '">编辑任务</button>' + toggleOption + '<button type="button" class="danger-action" data-action="delete" data-id="' + esc(job.id) + '">删除任务</button></div></details></div></div>' +
+        '<details class="more-menu"><summary aria-label="' + esc(job.name) + ' 的更多操作"><span aria-hidden="true">⋯</span></summary><div class="more-list"><button type="button" data-action="edit" data-id="' + esc(job.id) + '">编辑任务</button>' + toggleOption + '<button type="button" class="danger-action" data-action="delete" data-id="' + esc(job.id) + '">删除任务</button></div></details></div></div>' +
         '<div class="task-details"><div class="detail"><span class="detail-label">下次运行</span><span class="detail-value">' + esc(job.next) + '</span></div><div class="detail"><span class="detail-label">执行方式</span><span class="detail-value">' + esc(job.executionSummary) + '</span></div></div>' +
         '<details class="history" data-history="' + esc(job.id) + '" data-page="1"><summary>运行历史</summary><div class="history-content"><p class="history-warning muted">显示最近的运行记录。</p><div class="history-list"><p class="muted">展开后加载历史。</p></div><div class="history-pagination" hidden><button type="button" data-action="historyPage" data-direction="previous" data-id="' + esc(job.id) + '">上一页</button><span class="history-page-label"></span><button type="button" data-action="historyPage" data-direction="next" data-id="' + esc(job.id) + '">下一页</button></div></div></details></article>';
     }
