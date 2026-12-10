@@ -358,7 +358,9 @@ function pageHtml(nonce: string): string {
     textarea { min-height: 150px; resize: vertical; }
     textarea.description { min-height: 72px; }
     .prompt-editor { position: relative; min-width: 0; }
-    .prompt-editor textarea { display: block; }
+    .prompt-editor textarea { display: block; min-height: 75px; }
+    .execution-config-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .execution-config-grid.single-field { grid-template-columns: minmax(0, 1fr); }
     .command-menu { position: absolute; z-index: 20; top: auto; right: 0; bottom: calc(100% + 4px); left: 0; max-height: 220px; overflow: auto; border: 1px solid var(--vscode-menu-border, var(--vscode-widget-border)); border-radius: 9px; color: var(--vscode-menu-foreground, var(--vscode-foreground)); background: var(--vscode-menu-background, var(--vscode-editorWidget-background)); box-shadow: 0 6px 18px var(--vscode-widget-shadow, rgba(0, 0, 0, .2)); }
     .command-option { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); align-items: baseline; gap: 10px; padding: 7px 10px; cursor: pointer; }
     .command-option[aria-selected="true"], .command-option:hover { color: var(--vscode-menu-selectionForeground, var(--vscode-foreground)); background: var(--vscode-menu-selectionBackground, var(--vscode-list-hoverBackground)); }
@@ -451,7 +453,6 @@ function pageHtml(nonce: string): string {
     .error-state { border-left-width: 4px; }
     .error-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     dialog { overflow: hidden; border-radius: 16px; }
-    dialog::backdrop { backdrop-filter: blur(2px); }
     .dialog-header { border-radius: 15px 15px 0 0; }
     .dialog-body { background: var(--vscode-editorWidget-background, var(--vscode-editor-background)); }
     .form-section { margin-bottom: 12px; padding: 13px 14px 14px; border: 1px solid var(--vscode-panel-border); border-radius: 12px; background: var(--vscode-editor-background); }
@@ -473,6 +474,7 @@ function pageHtml(nonce: string): string {
       .dialog-header, .dialog-body, .dialog-footer { padding-right: 14px; padding-left: 14px; }
       .dialog-footer { align-items: flex-end; flex-direction: column; }
       .button-row { width: 100%; }
+      .execution-config-grid { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 390px) {
       .detail { min-width: 100%; }
@@ -570,7 +572,7 @@ function pageHtml(nonce: string): string {
             <label class="form-field">
               <span>发送给 Agent 的提示词</span>
               <div class="prompt-editor">
-                <textarea name="prompt" required maxlength="20000" rows="7" autocomplete="off" aria-describedby="commandHint promptError" aria-controls="commandMenu" aria-expanded="false"></textarea>
+                <textarea name="prompt" required maxlength="20000" rows="3" autocomplete="off" aria-describedby="commandHint promptError" aria-controls="commandMenu" aria-expanded="false"></textarea>
                 <div class="command-menu" id="commandMenu" role="listbox" aria-label="可用命令" hidden></div>
               </div>
               <span class="field-hint" id="commandHint" role="status" aria-live="polite" hidden></span>
@@ -580,16 +582,18 @@ function pageHtml(nonce: string): string {
 
           <section class="form-section" aria-labelledby="configHeading">
             <div class="section-heading"><h3 id="configHeading">执行配置</h3></div>
-            <label class="form-field">
-              <span>Agent</span>
-              <select name="agent" aria-describedby="agentError"></select>
-              <span class="field-error" data-error="agent" id="agentError" hidden></span>
-            </label>
-            <label class="form-field modelField">
-              <span>模型</span>
-              <select name="model" aria-describedby="modelError"></select>
-              <span class="field-error" data-error="model" id="modelError" hidden></span>
-            </label>
+            <div class="execution-config-grid">
+              <label class="form-field">
+                <span>Agent</span>
+                <select name="agent" aria-describedby="agentError"></select>
+                <span class="field-error" data-error="agent" id="agentError" hidden></span>
+              </label>
+              <label class="form-field modelField">
+                <span>模型</span>
+                <select name="model" aria-describedby="modelError"></select>
+                <span class="field-error" data-error="model" id="modelError" hidden></span>
+              </label>
+            </div>
             <p class="field-hint catalog-status" id="catalogStatus" role="status" aria-live="polite"></p>
           </section>
 
@@ -946,6 +950,7 @@ function pageHtml(nonce: string): string {
       document.querySelectorAll('.newTarget').forEach(field => { field.hidden = existing; });
       document.querySelector('.oldTarget').hidden = !existing;
       document.querySelector('.modelField').hidden = existing;
+      document.querySelector('.execution-config-grid').classList.toggle('single-field', existing);
     }
     function setFieldError(name, message) {
       const error = document.querySelector('[data-error="' + CSS.escape(name) + '"]');
