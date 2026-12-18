@@ -3,7 +3,7 @@
   "displayName": "TSCode Schedule",
   "description": "在云端沙箱内执行定时任务",
   "icon": "resources/icon.png",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "publisher": "test-tech",
   "engines": {
     "vscode": "^1.90.0"
