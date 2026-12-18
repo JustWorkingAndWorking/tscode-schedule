@@ -200,6 +200,7 @@ export class PromptExecutors {
       await this.testFlowRunner.start({
         command: command.name,
         stageId: command.stageId,
+        args: command.args,
         sessionId,
         workspace,
         serverUrl: testAgentRuntime.serverUrl,

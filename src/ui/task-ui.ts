@@ -1006,9 +1006,38 @@ function pageHtml(nonce: string): string {
       if (name === 'prompt') {
         const state = slashCommandState(value);
         if (state && ['sdt-run', 'sdt-yolo-run'].includes(state.candidate)) {
-          const stageId = value.slice(state.candidate.length + 1).trimStart();
-          if (!stageId.trim() || stageId.includes(String.fromCharCode(0))) {
-            return '命令 /' + state.candidate + ' 需要填写 stage_id。';
+          const commandArguments = value.slice(state.candidate.length + 1);
+          if (commandArguments.includes(String.fromCharCode(0))) {
+            return '命令 /' + state.candidate + ' 的参数不能包含 NUL 字符。';
+          }
+          let stageId = '';
+          let currentToken = '';
+          let currentTokenStarted = false;
+          let stageComplete = false;
+          let quote = '';
+          for (const character of commandArguments) {
+            if (quote) {
+              if (character === quote) quote = '';
+              else if (!stageComplete) currentToken += character;
+            } else if (character === '"' || character === "'") {
+              quote = character;
+              if (!stageComplete) currentTokenStarted = true;
+            } else if (/\\s/u.test(character)) {
+              if (!stageComplete && currentTokenStarted) {
+                stageId = currentToken;
+                stageComplete = true;
+              }
+            } else {
+              if (!stageComplete) {
+                currentToken += character;
+                currentTokenStarted = true;
+              }
+            }
+          }
+          if (!stageComplete) stageId = currentToken;
+          if (quote) return '命令 /' + state.candidate + ' 的参数引号未闭合。';
+          if (!stageId.trim()) {
+            return '命令 /' + state.candidate + ' 需要填写有效的 stage_id。';
           }
         }
       }

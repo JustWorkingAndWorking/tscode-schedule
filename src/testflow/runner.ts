@@ -10,6 +10,7 @@ import { TestFlowOutputLog, type TestFlowOutputLogLike, type TestFlowOutputRunRe
 export interface TestFlowChildInput {
   command: "sdt-run" | "sdt-yolo-run";
   stageId: string;
+  args?: string[];
   sessionId: string;
   workspace: string;
   serverUrl: string;
@@ -80,7 +81,7 @@ export class TestFlowRunner implements TestFlowRunnerLike {
       throw new SchedulerServiceError("service_unavailable", "TestAgent 服务密码环境变量不可用");
     }
     const childEnv = buildTestFlowEnvironment(inherited, input, installation.resourcesPath);
-    const args = ["run", input.stageId, ...(input.command === "sdt-yolo-run" ? ["--unattended"] : [])];
+    const args = ["run", input.stageId, ...(input.args ?? []), ...(input.command === "sdt-yolo-run" ? ["--unattended"] : [])];
 
     let outputSession;
     try {
